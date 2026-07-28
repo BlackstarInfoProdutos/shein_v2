@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<!-- UTMify Pixel -->
+<script>
+  window.pixelId = "6a40ab277de768bdf82bbd0e";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+<!-- UTMify UTM -->
+<script src="js/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids="" async="" defer=""></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SHEIN | Dados de Entrega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/shein.css">
+<script src="js/shared.js"></script>
+<script src="https://fast.wistia.com/embed/medias/0uqhseof23.jsonp" async></script>
+<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+</head>
+<body>
+<div id="app-header"></div>
+<main id="app" style="transition:opacity .15s ease"></main>
+<div id="app-footer"></div>
+<script>
+(function(){
+  mountChrome(86);
+  var SM=StepManager('app');
+  function row(label,val){return '<div class="flex justify-between py-2 border-b border-gray-100 last:border-0"><span class="text-sm text-gray-400">'+label+'</span><span class="text-sm font-semibold text-gray-800 text-right">'+(escHtml(val)||'\u2014')+'</span></div>';}
+
+  /* ============ DELIVERY VIDEO ============ */
+  SM.add('video',function(){
+    setProgress(86);
+    return '<div class="step-enter wrap-md px-4 py-6">'
+      +'<div class="text-center mb-4"><span class="pill" style="background:#dcfce7;color:#15803d">\uD83D\uDCE6 ENTREGA</span><h2 class="text-2xl font-extrabold mt-3 mb-1">Como funciona a entrega</h2><p class="text-gray-500">Assista ao v\u00eddeo r\u00e1pido abaixo:</p></div>'
+      +'<div class="relative w-full rounded-2xl overflow-hidden bg-gray-100 shadow-lg mx-auto" style="aspect-ratio:9/16;max-width:300px">'
+        +'<div class="wistia_embed wistia_async_0uqhseof23 seo=false videoFoam=true" style="height:100%;width:100%;position:absolute;top:0;left:0">'
+          +'<div class="wistia_swatch" style="height:100%;left:0;opacity:0;overflow:hidden;position:absolute;top:0;transition:opacity 200ms;width:100%;">'
+            +'<img src="https://fast.wistia.com/embed/medias/0uqhseof23/swatch" style="filter:blur(5px);height:100%;object-fit:contain;width:100%;" alt="" aria-hidden="true" onload="this.parentNode.style.opacity=1;" />'
+          +'</div>'
+        +'</div>'
+      +'</div>'
+      +'<div class="mt-3 mb-6"><div class="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden"><div id="vbar" class="h-full rounded-full" style="width:0%;background:#be185d;transition:width 1s linear"></div></div></div>'
+      +'<button id="v-cta" class="btn-primary w-full rounded-xl py-4 text-base opacity-40" disabled>Aguarde o v\u00eddeo...</button>'
+    +'</div>';
+  },function(){
+    var bar=document.getElementById('vbar'),cta=document.getElementById('v-cta');var total=25,t=0;
+    var iv=setInterval(function(){t++;bar.style.width=Math.min(100,(t/total)*100)+'%';if(t>=total){clearInterval(iv);cta.disabled=false;cta.className='btn-primary w-full rounded-xl py-4 text-base';cta.textContent='J\u00e1 assisti, continuar \u2192';}},1000);
+    cta.onclick=function(){if(!cta.disabled)SM.go('cep');};
+  });
+
+  /* ============ CEP ============ */
+  SM.add('cep',function(){
+    setProgress(88);
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<h2 class="text-2xl font-extrabold mb-2">Para onde enviamos?</h2>'
+      +'<p class="text-gray-500 mb-6">Digite seu CEP para preenchermos o endere\u00e7o.</p>'
+      +'<form id="f"><label class="text-xs font-bold uppercase tracking-wide text-gray-400 block mb-2">Seu CEP</label>'
+      +'<input id="inp" type="tel" inputmode="numeric" class="input-field text-center" placeholder="00000000" maxlength="8" enterkeyhint="go" style="font-size:20px;letter-spacing:4px" value="'+escHtml(LS.get('funil_cep'))+'">'
+      +'<p id="err" class="text-sm text-red-600 mt-2 hidden">CEP n\u00e3o encontrado. Verifique e tente novamente.</p>'
+      +'<button id="cta" type="submit" class="btn-primary w-full rounded-xl py-4 text-base mt-5">Buscar endere\u00e7o</button></form>'
+      +'<p class="text-xs text-gray-400 text-center mt-3">N\u00e3o sabe? <a href="https://buscacepinter.correios.com.br" target="_blank" class="underline">Buscar no Correios</a></p>'
+    +'</div>';
+  },function(){
+    var f=document.getElementById('f'),inp=document.getElementById('inp'),err=document.getElementById('err'),cta=document.getElementById('cta');
+    inp.focus();
+    f.onsubmit=function(e){e.preventDefault();err.classList.add('hidden');var cep=inp.value.replace(/\D/g,'');if(cep.length!==8){err.classList.remove('hidden');return;}
+      cta.disabled=true;cta.textContent='Buscando...';
+      fetch('https://viacep.com.br/ws/'+cep+'/json/').then(function(r){return r.json();}).then(function(d){
+        cta.disabled=false;cta.textContent='Buscar endere\u00e7o';
+        if(d.erro){err.classList.remove('hidden');return;}
+        LS.set('funil_cep',cep);LS.set('funil_estado',d.uf||'');LS.set('funil_cidade',d.localidade||'');LS.set('funil_rua',d.logradouro||'');LS.set('funil_bairro',d.bairro||'');
+        SM.go('addr');
+      }).catch(function(){cta.disabled=false;cta.textContent='Buscar endere\u00e7o';err.classList.remove('hidden');});
+    };
+  });
+
+  /* ============ ADDRESS CONFIRM ============ */
+  SM.add('addr',function(){
+    setProgress(90);
+    var cep=LS.get('funil_cep').replace(/^(\d{5})(\d{3})$/,'$1-$2');
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<h2 class="text-2xl font-extrabold mb-2">Confirme seu endere\u00e7o</h2>'
+      +'<p class="text-gray-500 mb-5">Est\u00e1 tudo certo com os dados abaixo?</p>'
+      +'<div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm mb-5">'+row('CEP',cep)+row('Rua',LS.get('funil_rua'))+row('Bairro',LS.get('funil_bairro'))+row('Cidade',LS.get('funil_cidade'))+row('Estado',LS.get('funil_estado'))+'</div>'
+      +'<button id="yes" class="btn-primary w-full rounded-xl py-4 text-base mb-3">Sim, est\u00e1 correto</button>'
+      +'<button id="no" class="btn-outline w-full rounded-xl py-3 text-sm">Corrigir CEP</button>'
+    +'</div>';
+  },function(){
+    document.getElementById('yes').onclick=function(){SM.go('complement');};
+    document.getElementById('no').onclick=function(){SM.go('cep');};
+  });
+
+  /* ============ COMPLEMENT ============ */
+  SM.add('complement',function(){
+    setProgress(91);
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<h2 class="text-2xl font-extrabold mb-2">N\u00famero e complemento</h2>'
+      +'<p class="text-gray-500 mb-5">Para que a entrega chegue certinho at\u00e9 voc\u00ea.</p>'
+      +'<form id="f"><label class="text-xs font-bold uppercase tracking-wide text-gray-400 block mb-2">N\u00famero / Complemento</label>'
+      +'<input id="inp" type="text" class="input-field" placeholder="Ex.: 123, apto 45" value="'+escHtml(LS.get('funil_complemento'))+'">'
+      +'<button type="submit" class="btn-primary w-full rounded-xl py-4 text-base mt-5">Continuar</button></form>'
+    +'</div>';
+  },function(){
+    var f=document.getElementById('f'),inp=document.getElementById('inp');inp.focus();
+    f.onsubmit=function(e){e.preventDefault();LS.set('funil_complemento',inp.value.trim());SM.go('cpf');};
+  });
+
+  /* ============ CPF ============ */
+  function validaCPF(c){c=String(c).replace(/\D/g,'');if(c.length!==11||/^(\d)\1{10}$/.test(c))return false;var s,r,i;s=0;for(i=0;i<9;i++)s+=parseInt(c.charAt(i))*(10-i);r=(s*10)%11;if(r===10||r===11)r=0;if(r!==parseInt(c.charAt(9)))return false;s=0;for(i=0;i<10;i++)s+=parseInt(c.charAt(i))*(11-i);r=(s*10)%11;if(r===10||r===11)r=0;if(r!==parseInt(c.charAt(10)))return false;return true;}
+  function maskCPF(v){v=v.replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3');v=v.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3-$4');return v;}
+  SM.add('cpf',function(){
+    setProgress(92);
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<div class="flex justify-start mb-3"><span class="pill" style="background:#dbeafe;color:#1d4ed8">🔒 VALIDAÇÃO</span></div>'
+      +'<h2 class="text-2xl font-extrabold mb-2">Informe seu CPF</h2>'
+      +'<p class="text-gray-500 mb-2">O CPF é necessário para o <b>envio da sua premiação</b> e para validar sua participação na promoção.</p>'
+      +'<p class="text-xs text-gray-400 mb-6">⚠️ A promoção é limitada a <b>um resgate por CPF</b>.</p>'
+      +'<form id="f"><label class="text-xs font-bold uppercase tracking-wide text-gray-400 block mb-2">Seu CPF</label>'
+      +'<input id="inp" type="tel" inputmode="numeric" class="input-field text-center" placeholder="000.000.000-00" maxlength="14" enterkeyhint="go" style="font-size:20px;letter-spacing:2px" value="'+escHtml(maskCPF(LS.get('funil_cpf')))+'">'
+      +'<p id="err" class="text-sm text-red-600 mt-2 hidden">CPF inválido. Verifique e tente novamente.</p>'
+      +'<button id="cta" type="submit" class="btn-primary w-full rounded-xl py-4 text-base mt-5">Validar e continuar</button></form>'
+      +'<p class="text-xs text-gray-400 text-center mt-3">🔒 Seus dados são usados apenas para o envio.</p>'
+    +'</div>';
+  },function(){
+    var f=document.getElementById('f'),inp=document.getElementById('inp'),err=document.getElementById('err');inp.focus();
+    inp.oninput=function(){var p=inp.selectionStart;inp.value=maskCPF(inp.value);err.classList.add('hidden');};
+    f.onsubmit=function(e){e.preventDefault();var cpf=inp.value.replace(/\D/g,'');if(!validaCPF(cpf)){err.classList.remove('hidden');return;}LS.set('funil_cpf',cpf);SM.go('freightTerms');};
+  });
+
+  /* ============ FREIGHT TERMS (audio) ============ */
+  SM.add('freightTerms',function(){
+    setProgress(94);
+    return '<div class="step-enter wrap-md px-4 py-8 text-center">'
+      +'<div class="flex justify-center mb-4"><span class="pill" style="background:#fef3c7;color:#b45309">\uD83C\uDFA7 MENSAGEM IMPORTANTE</span></div>'
+      +'<h2 class="text-2xl font-extrabold mb-2">Sobre o frete da sua premia\u00e7\u00e3o</h2>'
+      +'<p class="text-gray-600 mb-6">Ou\u00e7a a mensagem abaixo da equipe SHEIN antes de continuar:</p>'
+      +'<button id="play" class="w-20 h-20 rounded-full bg-black text-white text-3xl flex items-center justify-center mx-auto mb-4 heartbeat">\u25B6</button>'
+      +'<div class="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden mb-2"><div id="abar" class="h-full rounded-full" style="width:0%;background:#be185d;transition:width .3s linear"></div></div>'
+      +'<p id="ahint" class="text-xs text-gray-400 mb-6">Toque para ouvir</p>'
+      +'<button id="ft-cta" class="btn-primary w-full rounded-xl py-4 text-base opacity-40" disabled>Ou\u00e7a a mensagem</button>'
+      +'<audio id="aud" src="frete.mp3" preload="none"></audio>'
+    +'</div>';
+  },function(){
+    var play=document.getElementById('play'),aud=document.getElementById('aud'),bar=document.getElementById('abar'),cta=document.getElementById('ft-cta'),hint=document.getElementById('ahint');
+    var played=false;
+    play.onclick=function(){if(aud.paused){aud.play();play.innerHTML='\u23F8';hint.textContent='Reproduzindo...';}else{aud.pause();play.innerHTML='\u25B6';}};
+    aud.ontimeupdate=function(){if(aud.duration){bar.style.width=(aud.currentTime/aud.duration*100)+'%';if(aud.currentTime/aud.duration>0.6&&!played){played=true;cta.disabled=false;cta.className='btn-primary w-full rounded-xl py-4 text-base';cta.textContent='Continuar \u2192';}}};
+    aud.onended=function(){play.innerHTML='\u25B6';hint.textContent='Mensagem conclu\u00edda';played=true;cta.disabled=false;cta.className='btn-primary w-full rounded-xl py-4 text-base';cta.textContent='Continuar \u2192';};
+    cta.onclick=function(){if(!cta.disabled){try{aud.pause();}catch(e){}SM.go('tracking');}};
+  });
+
+  /* ============ TRACKING PREF ============ */
+  SM.add('tracking',function(){
+    setProgress(95);
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<h2 class="text-2xl font-extrabold mb-2">Como deseja acompanhar?</h2>'
+      +'<p class="text-gray-500 mb-6">Enviaremos o c\u00f3digo de rastreio da sua premia\u00e7\u00e3o por:</p>'
+      +'<div class="space-y-3">'
+        +'<button class="tp option-card w-full text-left border-2 border-gray-200 rounded-xl px-4 py-4 font-medium text-gray-700 flex items-center gap-3" data-v="email"><span class="text-2xl">\u2709\uFE0F</span><span>Por e-mail</span></button>'
+        +'<button class="tp option-card w-full text-left border-2 border-gray-200 rounded-xl px-4 py-4 font-medium text-gray-700 flex items-center gap-3" data-v="phone"><span class="text-2xl">\uD83D\uDCF1</span><span>Por WhatsApp / SMS</span></button>'
+      +'</div>'
+    +'</div>';
+  },function(){
+    document.querySelectorAll('.tp').forEach(function(b){b.onclick=function(){var pref=b.getAttribute('data-v');LS.set('funil_tracking_pref',pref);setTimeout(function(){if(pref==='email')SM.go('emailConfirm');else SM.go('phone');},250);};});
+  });
+
+  /* ============ EMAIL CONFIRM ============ */
+  SM.add('emailConfirm',function(){
+    setProgress(96);
+    var em=LS.get('funil_email');
+    return '<div class="step-enter wrap-md px-4 py-10 text-center">'
+      +'<div class="text-4xl mb-4">\u2709\uFE0F</div>'
+      +'<h2 class="text-2xl font-extrabold mb-2">Confirme seu e-mail</h2>'
+      +'<p class="text-gray-600 mb-2">Enviaremos o rastreio para:</p>'
+      +'<p class="font-bold text-lg mb-7">'+escHtml(em)+'</p>'
+      +'<button id="yes" class="btn-primary w-full rounded-xl py-4 text-base mb-3">Sim, est\u00e1 correto</button>'
+      +'<button id="no" class="btn-outline w-full rounded-xl py-3 text-sm">Corrigir e-mail</button>'
+    +'</div>';
+  },function(){
+    document.getElementById('yes').onclick=function(){__funilNav('../sorteio/index.html');};
+    document.getElementById('no').onclick=function(){SM.go('emailEdit');};
+  });
+  SM.add('emailEdit',function(){
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<h2 class="text-2xl font-extrabold mb-2">Digite seu e-mail</h2><p class="text-gray-500 mb-5">Para receber o rastreio da entrega.</p>'
+      +'<form id="f"><input id="inp" type="email" class="input-field" placeholder="seu@email.com" value="'+escHtml(LS.get('funil_email'))+'">'
+      +'<p id="err" class="text-sm text-red-600 mt-2 hidden">E-mail inv\u00e1lido.</p>'
+      +'<button type="submit" class="btn-primary w-full rounded-xl py-4 text-base mt-5">Continuar</button></form></div>';
+  },function(){
+    var f=document.getElementById('f'),inp=document.getElementById('inp'),err=document.getElementById('err');inp.focus();
+    f.onsubmit=function(e){e.preventDefault();var v=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.classList.remove('hidden');return;}LS.set('funil_email',v.toLowerCase());__funilNav('../sorteio/index.html');};
+  });
+
+  /* ============ PHONE ============ */
+  SM.add('phone',function(){
+    setProgress(96);
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<h2 class="text-2xl font-extrabold mb-2">Qual o seu WhatsApp?</h2>'
+      +'<p class="text-gray-500 mb-5">Enviaremos o c\u00f3digo de rastreio por l\u00e1.</p>'
+      +'<form id="f"><label class="text-xs font-bold uppercase tracking-wide text-gray-400 block mb-2">Telefone com DDD</label>'
+      +'<input id="inp" type="tel" inputmode="numeric" class="input-field" placeholder="(11) 90000-0000" value="'+escHtml(LS.get('funil_phone'))+'">'
+      +'<p id="err" class="text-sm text-red-600 mt-2 hidden">Telefone inv\u00e1lido.</p>'
+      +'<button type="submit" class="btn-primary w-full rounded-xl py-4 text-base mt-5">Continuar</button></form>'
+    +'</div>';
+  },function(){
+    var f=document.getElementById('f'),inp=document.getElementById('inp'),err=document.getElementById('err');inp.focus();
+    f.onsubmit=function(e){e.preventDefault();var digits=inp.value.replace(/\D/g,'');if(digits.length<10||digits.length>11){err.classList.remove('hidden');return;}LS.set('funil_phone',digits);__funilNav('../sorteio/index.html');};
+  });
+
+  SM.go('video');
+})();
+</script>
+
+
+</body></html>

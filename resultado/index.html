@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<!-- UTMify Pixel -->
+<script>
+  window.pixelId = "6a40ab277de768bdf82bbd0e";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+<!-- UTMify UTM -->
+<script src="js/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids="" async="" defer=""></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SHEIN | Sua Premiação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/shein.css">
+<script src="js/shared.js"></script>
+<script src="https://fast.wistia.com/embed/medias/0s5hbh9z1l.jsonp" async></script>
+<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+</head>
+<body>
+<div id="app-header"></div>
+<main id="app" style="transition:opacity .15s ease"></main>
+<div id="app-footer"></div>
+<script>
+(function(){
+  mountChrome(62);
+  var SM=StepManager('app');
+  var IMG={makeup:'https://s3.atendimento-br.lat/typebot/public/workspaces/cmnpeeglq00017lz43hepps6y/typebots/cmnpnzz1n0004qxw5441zyxtx/blocks/ffvo3huuxccikfss50syf8i2?v=1775630487502',clothes:'https://s3.atendimento-br.lat/typebot/public/workspaces/cmnpeeglq00017lz43hepps6y/typebots/cmnpnzz1n0004qxw5441zyxtx/blocks/bq80iyoglph7kofw7dabkww2?v=1775630583115',home:'https://s3.atendimento-br.lat/typebot/public/workspaces/cmnpeeglq00017lz43hepps6y/typebots/cmnpnzz1n0004qxw5441zyxtx/blocks/e9z1k8dgcpzojm7ho3hxrl67?v=1775630651128'};
+  var PRIZES=[
+    {key:'maquiagem',title:'Kit Maquiagem SHEIN',sub:'Sele\u00e7\u00e3o premium de maquiagens completas',value:'R$ 1.989,70',img:IMG.makeup,badge:'POPULAR'},
+    {key:'roupas',title:'Kit Looks Tema Livre',sub:'Escolha as roupas que mais combinam com voc\u00ea',value:'R$ 1.992,00',img:IMG.clothes,badge:'TEMA LIVRE'},
+    {key:'casa',title:'Kit Utens\u00edlios para Casa',sub:'Itens essenciais para o lar com tema livre',value:'R$ 2.043,00',img:IMG.home,badge:'MAIOR VALOR'}
+  ];
+  var TESTIMONIALS=[
+    {name:'Ana Paula',city:'S\u00e3o Paulo, SP',initials:'AP',color:'#FF1A8C',text:'Recebi meu kit de maquiagem em menos de uma semana! Tudo original e muito mais do que eu esperava \uD83D\uDE0D Super recomendo!',timeAgo:'h\u00e1 2 dias'},
+    {name:'Mariana Silva',city:'Belo Horizonte, MG',initials:'MS',color:'#7C3AED',text:'N\u00e3o acreditei quando chegou! O kit de roupas veio com pe\u00e7as lind\u00edssimas, todas no meu tamanho. A SHEIN \u00e9 incr\u00edvel! \u2764\uFE0F',timeAgo:'h\u00e1 3 dias'},
+    {name:'Camila Oliveira',city:'Rio de Janeiro, RJ',initials:'CO',color:'#059669',text:'Gente, \u00e9 real!! Ganhei o kit casa e veio tudo certinho. Utens\u00edlios de qualidade demais. Obrigada SHEIN! \uD83C\uDFE0\u2728',timeAgo:'h\u00e1 1 dia'},
+    {name:'Juliana Santos',city:'Curitiba, PR',initials:'JS',color:'#2563EB',text:'Participei sem acreditar muito e ganhei! J\u00e1 recebi em casa e amei cada pe\u00e7a do kit de maquiagem \uD83D\uDC84\uD83D\uDC95',timeAgo:'h\u00e1 5 dias'},
+    {name:'Beatriz Costa',city:'Salvador, BA',initials:'BC',color:'#D97706',text:'Meninas, respondam o question\u00e1rio!! Vale muito a pena. Recebi meu kit de roupas ontem e estou apaixonada \uD83E\uDD70',timeAgo:'h\u00e1 4 dias'}
+  ];
+  function stars(n){var s='';for(var i=0;i<n;i++)s+='\u2B50';return s;}
+
+  /* ============ PRIZE SELECTION ============ */
+  SM.add('prize',function(){
+    setProgress(62);
+    return '<div class="step-enter wrap-2xl px-4 py-6">'
+      +'<div class="text-center mb-6"><span class="pill" style="background:#dcfce7;color:#15803d">\u2713 QUESTION\u00C1RIO APROVADO</span>'
+      +'<h2 class="text-2xl font-extrabold mt-4 mb-2">Escolha a sua premia\u00e7\u00e3o</h2>'
+      +'<p class="text-gray-500">Selecione o kit que voc\u00ea deseja receber em casa:</p></div>'
+      +'<div class="space-y-4">'+PRIZES.map(function(p){return '<button class="prize-card option-card w-full text-left bg-white border-2 border-gray-200 rounded-2xl overflow-hidden" data-key="'+p.key+'">'
+          +'<div class="relative w-full bg-gray-100" style="aspect-ratio:16/9"><img src="'+p.img+'" alt="'+p.title+'" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'"><span class="absolute top-3 left-3 pill" style="background:#000;color:#fff;font-size:10px">'+p.badge+'</span></div>'
+          +'<div class="p-4 flex items-center justify-between"><div><h3 class="font-extrabold text-lg">'+p.title+'</h3><p class="text-sm text-gray-500">'+p.sub+'</p><p class="text-sm font-bold mt-1" style="color:#be185d">Avaliado em '+p.value+'</p></div><span class="text-2xl">\u2192</span></div>'
+        +'</button>';}).join('')+'</div>'
+    +'</div>';
+  },function(){
+    document.querySelectorAll('.prize-card').forEach(function(b){b.onclick=function(){LS.set('funil_premio',b.getAttribute('data-key'));SM.go('social');};});
+  });
+
+  /* ============ SOCIAL PROOF ============ */
+  SM.add('social',function(){
+    setProgress(66);
+    return '<div class="step-enter wrap-2xl px-4 py-6">'
+      +'<div class="text-center mb-5"><h2 class="text-2xl font-extrabold mb-2">Veja quem j\u00e1 recebeu</h2><p class="text-gray-500">Milhares de brasileiras j\u00e1 receberam suas premia\u00e7\u00f5es. Assista:</p></div>'
+      +'<div class="rounded-2xl overflow-hidden bg-gray-100 shadow-lg mb-3">'
+        +'<div class="wistia_responsive_padding" style="padding:55.94% 0 0 0;position:relative;">'
+          +'<div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;">'
+            +'<div class="wistia_embed wistia_async_0s5hbh9z1l seo=false videoFoam=true" style="height:100%;position:relative;width:100%">'
+              +'<div class="wistia_swatch" style="height:100%;left:0;opacity:0;overflow:hidden;position:absolute;top:0;transition:opacity 200ms;width:100%;">'
+                +'<img src="https://fast.wistia.com/embed/medias/0s5hbh9z1l/swatch" style="filter:blur(5px);height:100%;object-fit:contain;width:100%;" alt="" aria-hidden="true" onload="this.parentNode.style.opacity=1;" />'
+              +'</div>'
+            +'</div>'
+          +'</div>'
+        +'</div>'
+      +'</div>'
+      +'<div class="mb-6"><div class="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden"><div id="spbar" class="h-full rounded-full" style="width:0%;background:#be185d;transition:width 1s linear"></div></div></div>'
+      +'<button id="sp-cta" class="btn-primary w-full rounded-xl py-4 text-base opacity-40 mb-8" disabled>Aguarde o v\u00eddeo...</button>'
+      +'<h3 class="text-center font-bold text-gray-700 mb-4">\u2B50 Mais de 12.000 avalia\u00e7\u00f5es 5 estrelas</h3>'
+      +'<div class="space-y-3">'+TESTIMONIALS.map(function(t){return '<div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm flex gap-3"><div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0" style="background:'+t.color+'">'+t.initials+'</div><div class="flex-1"><div class="flex items-center justify-between"><span class="font-bold text-sm">'+t.name+'</span><span class="text-[11px] text-gray-400">'+t.timeAgo+'</span></div><div class="text-xs text-gray-400 mb-1">'+t.city+' \u00b7 '+stars(5)+'</div><p class="text-sm text-gray-600">'+t.text+'</p></div></div>';}).join('')+'</div>'
+    +'</div>';
+  },function(){
+    var bar=document.getElementById('spbar'),cta=document.getElementById('sp-cta');
+    var total=20,t=0;var iv=setInterval(function(){t++;bar.style.width=Math.min(100,(t/total)*100)+'%';if(t>=total){clearInterval(iv);cta.disabled=false;cta.className='btn-primary w-full rounded-xl py-4 text-base mb-8';cta.textContent='Continuar \u2192';}},1000);
+    cta.onclick=function(){if(!cta.disabled)SM.go('why');};
+  });
+
+  /* ============ WHY WANT (open text) ============ */
+  SM.add('why',function(){
+    setProgress(70);
+    var pk=LS.get('funil_premio');
+    var titles={maquiagem:'Por que voc\u00ea quer o Kit de Maquiagem?',roupas:'Por que voc\u00ea quer o Kit de Roupas?',casa:'Por que voc\u00ea quer o Kit para Casa?'};
+    return '<div class="step-enter wrap-md px-4 py-8">'
+      +'<span class="pill mb-4" style="background:#f3f4f6;color:#6b7280">QUASE L\u00C1</span>'
+      +'<h2 class="text-2xl font-extrabold mt-3 mb-2">'+(titles[pk]||'Por que voc\u00ea quer esse pr\u00eamio?')+'</h2>'
+      +'<p class="text-gray-500 mb-5">Conte para a SHEIN em poucas palavras (isso ajuda na sua avalia\u00e7\u00e3o):</p>'
+      +'<textarea id="why-txt" class="input-field" rows="4" placeholder="Escreva aqui..."></textarea>'
+      +'<button id="why-cta" class="btn-primary w-full rounded-xl py-4 text-base mt-5 opacity-40" disabled>Continuar</button>'
+    +'</div>';
+  },function(){
+    var t=document.getElementById('why-txt'),cta=document.getElementById('why-cta');
+    t.oninput=function(){var ok=t.value.trim().length>=3;cta.disabled=!ok;cta.className='btn-primary w-full rounded-xl py-4 text-base mt-5'+(ok?'':' opacity-40');};
+    t.focus();
+    cta.onclick=function(){if(!cta.disabled)SM.go('rating');};
+  });
+
+  /* ============ RATING ============ */
+  SM.add('rating',function(){
+    setProgress(72);
+    return '<div class="step-enter wrap-md px-4 py-10 text-center">'
+      +'<h2 class="text-2xl font-extrabold mb-2">Como voc\u00ea avalia a SHEIN?</h2>'
+      +'<p class="text-gray-500 mb-7">D\u00ea uma nota de 0 a 5 para a sua experi\u00eancia:</p>'
+      +'<div class="flex justify-center gap-2 mb-2" id="rate-row">'+[0,1,2,3,4,5].map(function(n){return '<button class="rate-btn w-12 h-12 rounded-full border-2 border-gray-200 font-bold text-gray-600 option-card" data-n="'+n+'">'+n+'</button>';}).join('')+'</div>'
+      +'<p class="text-sm text-gray-400">0 = Ruim \u00b7 5 = Excelente</p>'
+    +'</div>';
+  },function(){
+    document.querySelectorAll('.rate-btn').forEach(function(b){b.onclick=function(){
+      LS.set('funil_rating',b.getAttribute('data-n'));
+      document.querySelectorAll('.rate-btn').forEach(function(x){x.className='rate-btn w-12 h-12 rounded-full border-2 border-gray-200 font-bold text-gray-600 option-card';});
+      b.className='rate-btn w-12 h-12 rounded-full border-2 border-black bg-black text-white font-bold option-card';
+      setTimeout(function(){SM.go('verifying');},350);
+    };});
+  });
+
+  /* ============ VERIFYING ANSWERS ============ */
+  SM.add('verifying',function(){
+    setProgress(74);
+    return '<div class="step-enter wrap-md px-4 py-16 text-center">'
+      +'<div class="flex justify-center mb-6"><div class="spinner"></div></div>'
+      +'<h2 class="text-xl font-extrabold mb-2">Analisando suas respostas...</h2>'
+      +'<p class="text-gray-500">Estamos calculando a sua premia\u00e7\u00e3o exclusiva.</p>'
+    +'</div>';
+  },function(){
+    setTimeout(function(){SM.go('winner');},5000);
+  });
+
+  /* ============ WINNER ============ */
+  SM.add('winner',function(){
+    setProgress(76);
+    var nome=LS.get('funil_nome').split(' ')[0];
+    var pk=LS.get('funil_premio');
+    var pr=PRIZES.filter(function(p){return p.key===pk;})[0]||PRIZES[0];
+    return '<div class="step-enter wrap-md px-4 py-10 text-center">'
+      +'<div class="flex justify-center mb-4"><span class="pill heartbeat" style="background:#dcfce7;color:#15803d">\uD83C\uDF89 VOC\u00CA GANHOU!</span></div>'
+      +'<h2 class="text-3xl font-extrabold mb-3">Parab\u00e9ns, '+escHtml(nome)+'!</h2>'
+      +'<p class="text-gray-600 mb-5">Voc\u00ea foi contemplada com o:</p>'
+      +'<div class="bg-white border-2 border-pink-200 rounded-2xl overflow-hidden mb-5">'
+        +'<div class="relative w-full bg-gray-100" style="aspect-ratio:16/9"><img src="'+pr.img+'" alt="'+pr.title+'" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'"></div>'
+        +'<div class="p-4"><h3 class="font-extrabold text-xl">'+pr.title+'</h3><p class="text-sm text-gray-500 mb-2">'+pr.sub+'</p>'
+        +'<div class="flex items-center justify-center gap-2"><span class="text-gray-400 line-through text-sm">'+pr.value+'</span><span class="text-2xl font-extrabold text-green-600">R$ 0,00</span></div>'
+        +'<p class="text-xs text-green-600 font-semibold">100% GR\u00C1TIS para voc\u00ea</p></div>'
+      +'</div>'
+      +'<button id="w-cta" class="btn-primary w-full rounded-xl py-4 text-base">Resgatar meu pr\u00eamio \u2192</button>'
+    +'</div>';
+  },function(){
+    fireConfetti(70);
+    document.getElementById('w-cta').onclick=function(){__funilNav('../perfil/index.html');};
+  });
+
+  SM.go('prize');
+})();
+</script>
+
+
+</body></html>

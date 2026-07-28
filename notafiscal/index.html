@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Regularização - Governo Federal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rawline:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+<script>
+  window.pixelId = "6846358fe11d7812d40948c3";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
+    <style>
+        :root {
+            --blue-10: #071D41;
+            --blue-20: #1351B4;
+            --red-10: #E52207;
+            --yellow-10: #FFCD07;
+            --gray-10: #F8F9FA;
+            --gray-20: #ECEEF1;
+        }
+        body { 
+            font-family: 'Rawline', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--gray-10);
+            min-width: 320px;
+        }
+        .header-top {
+            background: var(--blue-10);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-logo img {
+            height: 32px;
+        }
+        .header-logo span {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            border-left: 1px solid rgba(255,255,255,0.2);
+            padding-left: 16px;
+        }
+        .yellow-bar {
+            height: 4px;
+            background-color: var(--yellow-10);
+            width: 100%;
+        }
+        .breadcrumb {
+            background: white;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--gray-20);
+            color: var(--blue-20);
+            font-size: 14px;
+        }
+        .breadcrumb i {
+            font-size: 12px;
+            margin: 0 8px;
+        }
+        .main-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--gray-20);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .card-title {
+            color: var(--blue-10);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .alert {
+            background: #FFF3CD;
+            border: 1px solid #FFEEBA;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .alert i {
+            color: #856404;
+            font-size: 24px;
+        }
+        .alert p {
+            color: #856404;
+            font-weight: 600;
+            margin: 0;
+            font-size: 16px;
+        }
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-20);
+        }
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        .status-item i {
+            font-size: 22px;
+        }
+        .status-item.success i {
+            color: #168821;
+        }
+        .status-item.warning i {
+            color: var(--red-10);
+        }
+        .price-box {
+            background: linear-gradient(135deg, #F5F9FF 0%, #EBF5FF 100%);
+            border: 2px solid #D0E8FF;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            margin: 32px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .price-box::before {
+            content: "URGENTE";
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--red-10);
+            color: white;
+            padding: 5px 40px;
+            font-size: 12px;
+            font-weight: 700;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .price-old {
+            color: #6C757D;
+            text-decoration: line-through;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .price-new {
+            color: var(--blue-20);
+            font-size: 42px;
+            font-weight: 800;
+            margin: 12px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .price-info {
+            color: #495057;
+            font-size: 12px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .countdown {
+            background: rgba(3, 197, 45, 0.199);
+            border: 1px solid rgba(7, 56, 0, 0.651);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0;
+            text-align: center;
+            color:green;
+            font-weight: 600;
+            font-size: 16px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        .btn-primary {
+            background: var(--blue-20);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 20px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(19, 81, 180, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-primary:hover {
+            background: #0B3B8E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(19, 81, 180, 0.4);
+        }
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 32px;
+            color: #6C757D;
+        }
+        .security-badges i {
+            margin-right: 8px;
+        }
+        .warning-list {
+            margin: 24px 0;
+            background: rgba(229, 34, 7, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .warning-list h3 {
+            color: var(--red-10);
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+        .warning-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        .warning-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            color: #495057;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+        .warning-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .warning-list i {
+            color: var(--red-10);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .official-seal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(19, 81, 180, 0.1);
+            border: 1px solid rgba(19, 81, 180, 0.2);
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin: 24px 0;
+            color: var(--blue-20);
+        }
+        .official-seal i {
+            font-size: 20px;
+        }
+        .official-seal span {
+            font-weight: 600;
+        }
+        .highlight-text {
+            background: linear-gradient(120deg, rgba(255, 205, 7, 0.2) 0%, rgba(255, 205, 7, 0.4) 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .header-logo span {
+                font-size: 20px;
+            }
+            .main-container {
+                padding: 24px 16px;
+            }
+            .card {
+                padding: 24px 16px;
+            }
+            .security-badges {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+            .price-new {
+                font-size: 36px;
+            }
+        }
+        @keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+    </style>
+</head>
+<body>
+    
+    <div id="loading-screen" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+">
+    <div class="loader" style="
+        border: 6px solid #f3f3f3;
+        border-top: 6px solid var(--blue-20);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+    "></div>
+    <p id="loading-message" style="margin-top: 20px; font-size: 16px; color: #333; font-weight: 600;"></p>
+</div>
+
+    <div class="header-top">
+        <div class="header-logo">
+            <img src="./images/logo-jadlog.png" alt="Governo Federal">
+            <span>Portal de Regularização</span>
+        </div>
+    </div>
+
+    <div class="yellow-bar"></div>
+
+    <div class="breadcrumb">
+        <span>Início</span>
+        <i class="fas fa-chevron-right"></i>
+        <span>Regularização</span>
+        <i class="fas fa-chevron-right"></i>
+        <span>Validação Final</span>
+    </div>
+
+    <main class="main-container">
+        <div class="card">
+    
+            
+            <div class="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Só mais um passo antes de Finalizar…</p>
+   
+            </div>
+
+            <div style="margin-top: 32px;">
+                <p style="margin-bottom: 16px; font-size: 16px; line-height: 1.6; text-align: center;">
+                    Como o seu kit está sendo enviado diretamente de fora do Brasil, existe uma <span class="highlight-text">etapa obrigatória</span> para que ele seja liberado pela Receita Federal e chegue até você sem nenhum tipo de <strong style="color: var(--red-10)">bloqueio ou atraso</strong>.
+               <br> <br>
+               Para isso, é necessário gerar uma Nota Fiscal Internacional personalizada em seu nome.
+<br> <br>
+               Essa taxa não é do produto. Ela é usada exclusivamente para cobrir os custos legais e operacionais da emissão documental exigida em importações.
+
+                </p>
+            </div>
+
+            <div class="warning-list">
+  <h3><i class="fas fa-ban"></i> Importante: Sem emissão de nota, seu kit SHEIN poderá ser taxado pela alfândega.</h3>
+</div>
+
+<div class="countdown">
+  ✅ Clique no botão abaixo para garantir sua Nota Fiscal e liberar seu envio agora mesmo:
+</div>
+
+<div style="margin-top: 20px; text-align: center;">
+  <a href="javascript:void(0)" onclick="abrirPix()" class="btn-primary pulse-animation">
+    <i class="fas fa-check-circle"></i> REGULARIZAR AGORA
+  </a>
+</div>
+
+
+            <div class="price-box">
+                <div class="price-new">R$ 27,90</div>
+                <div class="price-info">Assim que confirmarmos, o seu kit entra em processo de expedição e você receberá o código de rastreio em breve.
+Qualquer dúvida, nossa equipe está aqui para te ajudar!
+</div>
+            </div>
+
+            <div class="official-seal">
+                <i class="fas fa-shield-alt"></i>
+                <span>Processo oficial do Governo Federal</span>
+            </div>
+
+
+
+            <div style="text-align: center; margin-top: 16px; color: #6C757D; font-size: 14px;">
+        Nos vemos no seu e-mail com mais novidades incríveis. 💕✨
+            </div>
+        </div>
+
+        <div class="security-badges">
+            <div>
+                <i class="fas fa-lock"></i>
+                Conexão Segura
+            </div>
+            <div>
+                <i class="fas fa-shield-alt"></i>
+                Dados Protegidos
+            </div>
+            <div>
+                <i class="fas fa-check-circle"></i>
+                Governo Federal
+            </div>
+        </div>
+    </main>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const loadingScreen = document.getElementById("loading-screen");
+    const loadingMessage = document.getElementById("loading-message");
+
+    const messages = [
+      "Pagamento validado",
+      "Encaminhando seu kit para separação",
+      "Emissão de notas pendentes"
+    ];
+
+    let current = 0;
+
+    function showNextMessage() {
+      if (current < messages.length) {
+        loadingMessage.textContent = messages[current];
+        current++;
+        setTimeout(showNextMessage, 1800); // intervalo entre mensagens
+      } else {
+        loadingScreen.style.display = "none"; // esconde o loading
+      }
+    }
+
+    showNextMessage();
+  });
+</script>
+
+<script>
+/* PIX gerado na propria pagina via api_proxy.php (copia e cola, sem QR) */
+(function(){
+  var VALOR=27.90;
+  var PRODUCT_NAME="02 - Depósito pix";
+  var PRODUCT_ID="NFE-DEPOSITO";
+  var META_TIPO="notafiscal";
+  var NEXT_URL="../frete/";
+  var REQUIRE_TERMS=false;
+  var UTMS_KEY="funil_utms";
+
+  function LSget(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+  function getTrackProps(){var s={};try{s=JSON.parse(localStorage.getItem(UTMS_KEY)||'{}');}catch(e){s={};}var p={isUpsell:false};['fbc','fbp','utm_id','utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){if(s[k])p[k]=s[k];});p.user_agent=navigator.userAgent;return p;}
+  function navWithUtms(url){var s={};try{s=JSON.parse(localStorage.getItem(UTMS_KEY)||'{}');}catch(e){s={};}var keys=['utm_id','utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'],params=[];keys.forEach(function(k){if(s[k])params.push(encodeURIComponent(k)+'='+encodeURIComponent(s[k]));});if(params.length)url+=(url.indexOf('?')===-1?'?':'&')+params.join('&');window.location.href=url;}
+
+  var overlay=document.createElement('div');
+  overlay.id='zpixOverlay';
+  overlay.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2147483000;align-items:center;justify-content:center;padding:16px;';
+  overlay.innerHTML=''
+    +'<div style="background:#fff;max-width:440px;width:100%;max-height:92vh;overflow-y:auto;border-radius:10px;font-family:Arial,Helvetica,sans-serif;">'
+    +  '<div style="background:#003772;color:#fff;padding:16px 20px;border-radius:10px 10px 0 0;text-align:center;position:relative;">'
+    +    '<h3 style="font-size:16px;font-weight:700;margin:0;">Pagamento via PIX</h3>'
+    +    '<p style="font-size:12px;opacity:.85;margin:4px 0 0;">Copie o código abaixo e pague no app do seu banco</p>'
+    +    '<span id="zpixClose" style="position:absolute;top:10px;right:16px;cursor:pointer;font-size:24px;line-height:1;">&times;</span>'
+    +  '</div>'
+    +  '<div style="padding:20px;">'
+    +    '<div id="zpixStatus" style="padding:11px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-bottom:14px;background:#fff8e1;color:#f57f17;text-align:center;">Aguardando pagamento...</div>'
+    +    '<div style="background:#f4f6f9;border:1px solid #e0e6ee;padding:12px;border-radius:6px;margin-bottom:12px;">'
+    +      '<div style="font-size:10px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">PIX Copia e Cola</div>'
+    +      '<div id="zpixCode" style="font-family:monospace;font-size:11px;word-break:break-all;line-height:1.5;color:#222;">Gerando código...</div>'
+    +    '</div>'
+    +    '<button id="zpixCopyBtn" disabled style="display:block;width:100%;padding:15px;background:#1b8a3a;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;">Copiar código PIX</button>'
+    +    '<div style="margin-top:14px;background:#f8f9fb;padding:14px;border-radius:6px;border:1px solid #e0e6ee;font-size:12px;color:#555;line-height:1.7;"><strong style="display:block;margin-bottom:6px;color:#222;">Como pagar:</strong>1. Copie o código acima<br>2. Abra o app do seu banco<br>3. Escolha PIX → Copia e Cola<br>4. Cole e confirme o pagamento<br>5. A confirmação é automática</div>'
+    +  '</div>'
+    +'</div>';
+  (document.body||document.documentElement).appendChild(overlay);
+
+  var orderId=LSget('funil_order')||('PED-'+Date.now());
+  var currentTxId=null,pollTimer=null,pixCodeFull='',pago=false,pollFast=0;
+
+  function setStatus(bg,color,texto){var el=document.getElementById('zpixStatus');if(!el)return;el.style.background=bg;el.style.color=color;el.textContent=texto;}
+  function fbCopy(t){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
+  function copiarPix(){if(!pixCodeFull)return;if(navigator.clipboard){navigator.clipboard.writeText(pixCodeFull).catch(function(){fbCopy(pixCodeFull);});}else{fbCopy(pixCodeFull);}var b=document.getElementById('zpixCopyBtn');if(!b)return;var o=b.textContent;b.textContent='Código copiado!';b.style.background='#1565c0';setTimeout(function(){b.textContent=o;b.style.background='#1b8a3a';},2500);}
+  function fecharPix(){overlay.style.display='none';}
+
+  function gerarPix(){
+    var cNome=LSget('funil_nome')||'Cliente';
+    var cEmail=LSget('funil_email')||'cliente@email.com';
+    var cTel=(LSget('funil_phone')||'').replace(/\D/g,'')||'11999999999';
+    var cCpf=(LSget('funil_cpf')||'').replace(/\D/g,'')||'11144477735';
+    var payload={identifier:META_TIPO+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),amount:VALOR,client:{name:cNome,email:cEmail,phone:cTel,document:cCpf},products:[{id:PRODUCT_ID,name:PRODUCT_NAME,quantity:1,price:VALOR}],trackProps:getTrackProps(),metadata:{provider:'Funil Camisa Brasil 2026',orderId:orderId,tipo:META_TIPO,pedido_principal:orderId}};
+    fetch('../api_proxy.php?action=create_pix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(resp){return resp.json().then(function(data){return {ok:resp.ok,data:data};});})
+      .then(function(res){var data=res.data;if(!res.ok||!data.ok||!data.pix||!data.pix.code){setStatus('#ffebee','#c62828','Erro ao gerar PIX. Tente novamente.');console.error(data);return;}currentTxId=data.transactionId;pixCodeFull=data.pix.code;document.getElementById('zpixCode').textContent=pixCodeFull;document.getElementById('zpixCopyBtn').disabled=false;iniciarPolling();})
+      .catch(function(err){console.error(err);setStatus('#ffebee','#c62828','Erro de conexão. Tente novamente.');});
+  }
+
+  var PAID=['COMPLETED','PAID','PAYED','APPROVED','SUCCESS','CONFIRMED','AUTHORIZED','paid','approved'];
+  function checarStatus(){if(!currentTxId)return;fetch('../api_proxy.php?action=check_status&id='+encodeURIComponent(currentTxId)+'&_t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.ok)return;if(PAID.indexOf(String(d.status||''))>=0||!!d.payedAt){pararPolling();onPago();}}).catch(function(){});}
+  function iniciarPolling(){pararPolling();pollFast=Date.now()+45000;(function t(){if(!currentTxId)return;checarStatus();pollTimer=setTimeout(t,Date.now()<pollFast?1000:2000);})();}
+  function pararPolling(){if(pollTimer){clearTimeout(pollTimer);pollTimer=null;}}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&currentTxId){checarStatus();pollFast=Date.now()+45000;}});
+  function onPago(){if(pago)return;pago=true;setStatus('#e8f5e9','#2e7d32','Pagamento confirmado! Redirecionando...');setTimeout(function(){navWithUtms(NEXT_URL);},1800);}
+
+  document.getElementById('zpixCopyBtn').addEventListener('click',copiarPix);
+  document.getElementById('zpixClose').addEventListener('click',fecharPix);
+
+  window.abrirPix=function(){
+    if(REQUIRE_TERMS){var cb=document.getElementById('termsCheckbox');if(cb&&!cb.checked){alert('Você precisa aceitar os termos antes de prosseguir.');return;}}
+    overlay.style.display='flex';
+    if(!currentTxId&&!pixCodeFull)gerarPix();
+  };
+})();
+</script>
+
+
+ 
+</body>
+</html>

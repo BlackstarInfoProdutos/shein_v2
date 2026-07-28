@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Urgente</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&amp;family=Poppins:wght@400&amp;display=swap" rel="stylesheet">
+<script>
+  // ALTERE O LINK PARA A PÁGINA QUE QUISER MOSTRAR QUANDO O USUÁRIO TENTAR SAIR
+  const link = '/back2/';
+
+  function setBackRedirect(url) {
+    let urlBackRedirect = url;
+    urlBackRedirect = urlBackRedirect =
+      urlBackRedirect.trim() +
+      (urlBackRedirect.indexOf('?') > 0 ? '&' : '?') +
+      document.location.search.replace('?', '').toString();
+
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+
+    window.addEventListener('popstate', () => {
+      console.log('onpopstate', urlBackRedirect);
+      setTimeout(() => {
+        location.href = urlBackRedirect;
+      }, 1);
+    });
+  }
+
+  setBackRedirect(link);
+</script>
+
+    <script src="js/latest.js" async="" defer=""></script>
+</head><body>
+
+    <div class="background">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo Correios">
+            </div>
+            <div id="somente-agora" class="urgent">
+                SOMENTE AGORA
+            </div>
+            <div class="offer">
+                <p>Você pode pagar um pouco mais barato em seu frete!</p>
+                De <span class="original-price">R$38,82</span> por <span class="discounted-price">R$24,73</span> 
+            </div>
+            <div class="countdown-card">
+                CONTAGEM REGRESSIVA
+                <div id="timer">05:00</div>
+            </div>
+            <div class="button">
+                <a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-shrink" href="javascript:void(0)" onclick="abrirPix()">
+                    GARANTIR AGORA
+                </a>
+            </div>
+            
+            <div style="margin-top: 10px;"></div>
+            
+            <br>
+            <div style="font-family: Poppins; font-weight: bold;" class="cta">
+                Últimos modelos disponíveis!
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+
+    <script
+    src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+    async
+    defer
+  ></script>
+<script>
+  window.pixelId = "683aa010303e789be2d5b301";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
+<script>
+/* PIX gerado na propria pagina via api_proxy.php (copia e cola, sem QR) */
+(function(){
+  var VALOR=24.73;
+  var PRODUCT_NAME="Depósito pix - Back 01";
+  var PRODUCT_ID="BACK01-DEPOSITO";
+  var META_TIPO="back1";
+  var NEXT_URL="../iof/";
+  var REQUIRE_TERMS=false;
+  var UTMS_KEY="funil_utms";
+
+  function LSget(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+  function getTrackProps(){var s={};try{s=JSON.parse(localStorage.getItem(UTMS_KEY)||'{}');}catch(e){s={};}var p={isUpsell:false};['fbc','fbp','utm_id','utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){if(s[k])p[k]=s[k];});p.user_agent=navigator.userAgent;return p;}
+  function navWithUtms(url){var s={};try{s=JSON.parse(localStorage.getItem(UTMS_KEY)||'{}');}catch(e){s={};}var keys=['utm_id','utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'],params=[];keys.forEach(function(k){if(s[k])params.push(encodeURIComponent(k)+'='+encodeURIComponent(s[k]));});if(params.length)url+=(url.indexOf('?')===-1?'?':'&')+params.join('&');window.location.href=url;}
+
+  var overlay=document.createElement('div');
+  overlay.id='zpixOverlay';
+  overlay.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2147483000;align-items:center;justify-content:center;padding:16px;';
+  overlay.innerHTML=''
+    +'<div style="background:#fff;max-width:440px;width:100%;max-height:92vh;overflow-y:auto;border-radius:10px;font-family:Arial,Helvetica,sans-serif;">'
+    +  '<div style="background:#003772;color:#fff;padding:16px 20px;border-radius:10px 10px 0 0;text-align:center;position:relative;">'
+    +    '<h3 style="font-size:16px;font-weight:700;margin:0;">Pagamento via PIX</h3>'
+    +    '<p style="font-size:12px;opacity:.85;margin:4px 0 0;">Copie o código abaixo e pague no app do seu banco</p>'
+    +    '<span id="zpixClose" style="position:absolute;top:10px;right:16px;cursor:pointer;font-size:24px;line-height:1;">&times;</span>'
+    +  '</div>'
+    +  '<div style="padding:20px;">'
+    +    '<div id="zpixStatus" style="padding:11px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-bottom:14px;background:#fff8e1;color:#f57f17;text-align:center;">Aguardando pagamento...</div>'
+    +    '<div style="background:#f4f6f9;border:1px solid #e0e6ee;padding:12px;border-radius:6px;margin-bottom:12px;">'
+    +      '<div style="font-size:10px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">PIX Copia e Cola</div>'
+    +      '<div id="zpixCode" style="font-family:monospace;font-size:11px;word-break:break-all;line-height:1.5;color:#222;">Gerando código...</div>'
+    +    '</div>'
+    +    '<button id="zpixCopyBtn" disabled style="display:block;width:100%;padding:15px;background:#1b8a3a;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;">Copiar código PIX</button>'
+    +    '<div style="margin-top:14px;background:#f8f9fb;padding:14px;border-radius:6px;border:1px solid #e0e6ee;font-size:12px;color:#555;line-height:1.7;"><strong style="display:block;margin-bottom:6px;color:#222;">Como pagar:</strong>1. Copie o código acima<br>2. Abra o app do seu banco<br>3. Escolha PIX → Copia e Cola<br>4. Cole e confirme o pagamento<br>5. A confirmação é automática</div>'
+    +  '</div>'
+    +'</div>';
+  (document.body||document.documentElement).appendChild(overlay);
+
+  var orderId=LSget('funil_order')||('PED-'+Date.now());
+  var currentTxId=null,pollTimer=null,pixCodeFull='',pago=false,pollFast=0;
+
+  function setStatus(bg,color,texto){var el=document.getElementById('zpixStatus');if(!el)return;el.style.background=bg;el.style.color=color;el.textContent=texto;}
+  function fbCopy(t){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
+  function copiarPix(){if(!pixCodeFull)return;if(navigator.clipboard){navigator.clipboard.writeText(pixCodeFull).catch(function(){fbCopy(pixCodeFull);});}else{fbCopy(pixCodeFull);}var b=document.getElementById('zpixCopyBtn');if(!b)return;var o=b.textContent;b.textContent='Código copiado!';b.style.background='#1565c0';setTimeout(function(){b.textContent=o;b.style.background='#1b8a3a';},2500);}
+  function fecharPix(){overlay.style.display='none';}
+
+  function gerarPix(){
+    var cNome=LSget('funil_nome')||'Cliente';
+    var cEmail=LSget('funil_email')||'cliente@email.com';
+    var cTel=(LSget('funil_phone')||'').replace(/\D/g,'')||'11999999999';
+    var cCpf=(LSget('funil_cpf')||'').replace(/\D/g,'')||'11144477735';
+    var payload={identifier:META_TIPO+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),amount:VALOR,client:{name:cNome,email:cEmail,phone:cTel,document:cCpf},products:[{id:PRODUCT_ID,name:PRODUCT_NAME,quantity:1,price:VALOR}],trackProps:getTrackProps(),metadata:{provider:'Funil Camisa Brasil 2026',orderId:orderId,tipo:META_TIPO,pedido_principal:orderId}};
+    fetch('../api_proxy.php?action=create_pix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(resp){return resp.json().then(function(data){return {ok:resp.ok,data:data};});})
+      .then(function(res){var data=res.data;if(!res.ok||!data.ok||!data.pix||!data.pix.code){setStatus('#ffebee','#c62828','Erro ao gerar PIX. Tente novamente.');console.error(data);return;}currentTxId=data.transactionId;pixCodeFull=data.pix.code;document.getElementById('zpixCode').textContent=pixCodeFull;document.getElementById('zpixCopyBtn').disabled=false;iniciarPolling();})
+      .catch(function(err){console.error(err);setStatus('#ffebee','#c62828','Erro de conexão. Tente novamente.');});
+  }
+
+  var PAID=['COMPLETED','PAID','PAYED','APPROVED','SUCCESS','CONFIRMED','AUTHORIZED','paid','approved'];
+  function checarStatus(){if(!currentTxId)return;fetch('../api_proxy.php?action=check_status&id='+encodeURIComponent(currentTxId)+'&_t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.ok)return;if(PAID.indexOf(String(d.status||''))>=0||!!d.payedAt){pararPolling();onPago();}}).catch(function(){});}
+  function iniciarPolling(){pararPolling();pollFast=Date.now()+45000;(function t(){if(!currentTxId)return;checarStatus();pollTimer=setTimeout(t,Date.now()<pollFast?1000:2000);})();}
+  function pararPolling(){if(pollTimer){clearTimeout(pollTimer);pollTimer=null;}}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&currentTxId){checarStatus();pollFast=Date.now()+45000;}});
+  function onPago(){if(pago)return;pago=true;setStatus('#e8f5e9','#2e7d32','Pagamento confirmado! Redirecionando...');setTimeout(function(){navWithUtms(NEXT_URL);},1800);}
+
+  document.getElementById('zpixCopyBtn').addEventListener('click',copiarPix);
+  document.getElementById('zpixClose').addEventListener('click',fecharPix);
+
+  window.abrirPix=function(){
+    if(REQUIRE_TERMS){var cb=document.getElementById('termsCheckbox');if(cb&&!cb.checked){alert('Você precisa aceitar os termos antes de prosseguir.');return;}}
+    overlay.style.display='flex';
+    if(!currentTxId&&!pixCodeFull)gerarPix();
+  };
+})();
+</script>
+
+</body></html>

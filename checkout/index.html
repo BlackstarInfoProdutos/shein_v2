@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<!-- Backredirect: ao tentar sair/voltar, manda pro /back1/ -->
+<script>
+  (function(){
+    var link='/back1/';
+    var urlBackRedirect=link.trim()+(link.indexOf('?')>0?'&':'?')+document.location.search.replace('?','').toString();
+    history.pushState({},'',location.href);
+    history.pushState({},'',location.href);
+    history.pushState({},'',location.href);
+    window.addEventListener('popstate',function(){setTimeout(function(){location.href=urlBackRedirect;},1);});
+  })();
+</script>
+<!-- UTMify Pixel -->
+<script>
+  window.pixelId = "6a40ab277de768bdf82bbd0e";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+<!-- UTMify UTM -->
+<script src="js/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids="" async="" defer=""></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SHEIN | Checkout Seguro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/shein.css">
+<script src="js/shared.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/pix.js"></script>
+</head>
+<body>
+<div class="sticky top-0 z-40 bg-red-600 text-white text-sm font-semibold flex items-center justify-center gap-2 py-2 px-4"><span>⏰</span><span>Sua reserva expira em:</span><span id="timer" class="tnum font-extrabold">15:00</span></div>
+<div id="app-header"></div>
+<main id="app" style="transition:opacity .15s ease"></main>
+<div id="app-footer"></div>
+
+<!-- Raffle / cotas drawer -->
+<div id="drawer-overlay" class="drawer-overlay" style="display:none">
+  <div class="drawer-panel">
+    <div class="flex justify-center pt-3"><div class="w-10 h-1.5 rounded-full bg-gray-300"></div></div>
+    <div class="px-5 pt-3 pb-4 text-center border-b border-gray-100">
+      <span class="pill" style="background:#fee2e2;color:#dc2626;font-size:10px">🔥 OFERTA ÚNICA</span>
+      <h3 class="text-xl font-extrabold mt-2 leading-tight">Aumente suas chances no sorteio em até <span style="color:#be185d">10X</span>!</h3>
+      <p class="text-sm text-gray-500 mt-2">Adicione cotas extras dos prêmios principais ao seu bilhete:</p>
+    </div>
+    <div id="bumps" class="px-5 py-2"></div>
+    <div class="px-5 pt-3 pb-6 border-t border-gray-100 bg-white">
+      <div class="flex justify-between items-center mb-3"><span class="text-sm font-bold text-gray-500">Total adicional:</span><span id="bump-total" class="text-xl font-extrabold text-green-600">+ R$ 0,00</span></div>
+      <button id="btn-drawer-ok" class="btn-primary w-full rounded-xl py-4 text-base">Confirmar e Pagar →</button>
+      <button id="btn-drawer-skip" class="w-full mt-3 py-2 text-xs font-semibold text-gray-400 underline">Não quero aumentar minhas chances</button>
+    </div>
+  </div>
+</div>
+
+<!-- Celebration -->
+<div id="celeb" style="position:fixed;inset:0;z-index:120;background:#be185d;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;opacity:0;transition:opacity .3s">
+  <div style="font-size:72px" class="heartbeat">🎉</div>
+  <h2 class="text-2xl font-extrabold uppercase text-center mt-3" style="text-shadow:0 2px 10px rgba(0,0,0,.2)">Participação<br>Liberada!</h2>
+  <p class="font-semibold mt-3" style="color:#fbcfe8">Aguarde...</p>
+</div>
+
+<script>
+(function(){
+  mountChrome(100);
+  var nome=LS.get('funil_nome')||'Participante';
+  var premio=LS.get('funil_premio')||'maquiagem';
+  var prizeNames={maquiagem:'Kit Maquiagem SHEIN',roupas:'Kit Looks Tema Livre',casa:'Kit Utens\u00edlios para Casa'};
+  var pName=prizeNames[premio]||'Kit SHEIN';
+  startTimer(document.getElementById('timer'),900);
+
+  var FRETES={
+    full:{key:'full',label:'Econ\u00f4mico',price:33.85,prazo:'5 a 9 dias \u00fateis',badge:'\uD83D\uDCB0 ECONOMIA',bg:'#dcfce7',fg:'#15803d'},
+    express:{key:'express',label:'Expresso',price:47.83,prazo:'1 dia \u00fatil',badge:'\u26A1 EXPRESSO',bg:'#fee2e2',fg:'#dc2626'}
+  };
+  var BUMPS=[
+    {key:'iphone',title:'iPhone 17 Pro Max',img:'../img/iphone.png',price:9.90},
+    {key:'carro',title:'Carro 0KM 2026',img:'../img/carro.png',price:14.90},
+    {key:'dinheiro',title:'R$ 100 mil no PIX',img:'../img/100mil.png',price:12.50}
+  ];
+  var bumpsState={iphone:0,carro:0,dinheiro:0};
+  var selectedFrete=null;
+  var SM=StepManager('app');
+
+  var REVIEWS=[
+    {name:'Fernanda L.',city:'S\u00e3o Paulo, SP',text:'Paguei o frete e recebi tudo certinho em 5 dias! Kit de maquiagem maravilhoso, tudo original \uD83D\uDE0D',ago:'h\u00e1 1 dia'},
+    {name:'Patricia R.',city:'Belo Horizonte, MG',text:'Estava com medo mas recebi! Kit completo, embalagem perfeita. Valeu cada centavo \u2764\uFE0F',ago:'h\u00e1 2 dias'},
+    {name:'Amanda S.',city:'Curitiba, PR',text:'Gente, chegou t\u00e3o r\u00e1pido! Paguei frete expresso e veio no dia seguinte \uD83D\uDED5\uFE0F',ago:'h\u00e1 3 dias'},
+    {name:'Let\u00edcia M.',city:'Rio de Janeiro, RJ',text:'Recebi meu kit de roupas ontem e estou apaixonada! Todas no tamanho certo \uD83E\uDD70',ago:'h\u00e1 2 dias'},
+    {name:'Gabriela C.',city:'Salvador, BA',text:'Terceira vez que participo e sempre recebo! Kit casa completo \uD83C\uDFE0\u2728',ago:'h\u00e1 4 dias'}
+  ];
+  function stars(){return '\u2B50\u2B50\u2B50\u2B50\u2B50';}
+
+  /* ============ FREIGHT SELECTION ============ */
+  SM.add('freight',function(){
+    var h='<div class="step-enter wrap-md px-4 py-6">'
+      +'<div class="text-center mb-5"><span class="pill" style="background:#fce7f3;color:#be185d">\uD83D\uDD12 CHECKOUT SEGURO</span>'
+      +'<h2 class="text-xl font-extrabold mt-3">'+escHtml(nome)+', escolha o frete de envio</h2>'
+      +'<p class="text-sm text-gray-500 mt-1">Sua premia\u00e7\u00e3o \u00e9 gr\u00e1tis. Voc\u00ea paga apenas o frete.</p></div>';
+    h+='<div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm mb-5"><p class="text-xs font-bold uppercase tracking-wide text-gray-400 mb-3">Resumo do pedido</p>'
+      +'<div class="flex justify-between py-2 border-b border-gray-100"><span class="text-sm">Premia\u00e7\u00e3o: '+escHtml(pName)+'</span><span class="text-sm font-extrabold text-green-600">GR\u00C1TIS</span></div></div>';
+    h+='<div class="space-y-3">';
+    ['full','express'].forEach(function(k){var f=FRETES[k];
+      h+='<button class="fopt option-card w-full text-left bg-white border-2 border-gray-200 rounded-2xl p-4" data-k="'+f.key+'">'
+        +'<div class="flex justify-between items-center mb-1"><span class="pill" style="background:'+f.bg+';color:'+f.fg+';font-size:10px">'+f.badge+'</span><span class="font-extrabold text-lg">'+formatBRL(f.price)+'</span></div>'
+        +'<h3 class="font-extrabold">Entrega '+f.label+'</h3><p class="text-sm text-gray-500">'+f.prazo+'</p></button>';
+    });
+    h+='</div>';
+    h+='<p class="text-xs font-bold uppercase tracking-wide text-gray-400 mt-7 mb-3">O que dizem nossas ganhadoras</p><div class="space-y-3">';
+    REVIEWS.forEach(function(r){h+='<div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm"><div class="text-amber-400 text-sm">'+stars()+'</div><div class="font-bold text-sm mt-1">'+escHtml(r.name)+' <span class="text-xs text-gray-400 font-normal">\u00b7 '+r.ago+'</span></div><div class="text-xs text-gray-400">'+escHtml(r.city)+'</div><p class="text-sm text-gray-600 mt-1">'+escHtml(r.text)+'</p></div>';});
+    h+='</div>';
+    h+='<div class="flex items-center justify-center gap-4 mt-6 text-[11px] text-gray-400 flex-wrap"><span>\uD83D\uDD12 SSL 256-bits</span><span>\uD83C\uDFDB\uFE0F PIX Banco Central</span><span>\u2705 100% seguro</span></div>';
+    h+='</div>';
+    return h;
+  },function(){
+    document.querySelectorAll('.fopt').forEach(function(c){c.onclick=function(){
+      document.querySelectorAll('.fopt').forEach(function(x){x.className='fopt option-card w-full text-left bg-white border-2 border-gray-200 rounded-2xl p-4';});
+      c.className='fopt option-card w-full text-left bg-white border-2 border-black rounded-2xl p-4';
+      selectedFrete=c.getAttribute('data-k');LS.set('funil_frete_tipo',selectedFrete);
+      showRaffle();
+    };});
+  });
+
+  /* ============ Raffle drawer flow ============ */
+  function showRaffle(){
+    var celeb=document.getElementById('celeb');
+    celeb.style.display='flex';void celeb.offsetWidth;celeb.style.opacity='1';fireConfetti(50);
+    setTimeout(function(){celeb.style.opacity='0';setTimeout(function(){celeb.style.display='none';},300);openDrawer();},2000);
+  }
+  function openDrawer(){var ov=document.getElementById('drawer-overlay');ov.style.display='flex';void ov.offsetWidth;ov.classList.add('show');}
+  function closeDrawer(){var ov=document.getElementById('drawer-overlay');ov.classList.remove('show');setTimeout(function(){ov.style.display='none';},300);}
+
+  var bumpsDiv=document.getElementById('bumps');
+  var bh='';
+  BUMPS.forEach(function(b){bh+='<div class="flex items-center gap-3 py-3 border-b border-gray-100 last:border-0">'
+    +'<div class="w-14 h-14 rounded-xl bg-gray-50 flex items-center justify-center flex-shrink-0 p-1"><img src="'+b.img+'" class="max-w-full max-h-full object-contain" onerror="this.style.display=\'none\'"></div>'
+    +'<div class="flex-1 min-w-0"><div class="font-bold text-sm">'+escHtml(b.title)+'</div><div class="font-extrabold text-green-600 text-sm">'+formatBRL(b.price)+' <span class="text-xs text-gray-400 font-normal">/ cota</span></div></div>'
+    +'<div class="flex items-center gap-2 bg-gray-50 p-1 rounded-lg border border-gray-200">'
+    +'<button class="bm w-8 h-8 rounded-md bg-white border border-gray-200 font-bold text-lg flex items-center justify-center" data-k="'+b.key+'">\u2212</button>'
+    +'<span id="qty-'+b.key+'" class="w-5 text-center font-bold text-sm">0</span>'
+    +'<button class="bp w-8 h-8 rounded-md bg-white border border-gray-200 font-bold text-lg flex items-center justify-center" data-k="'+b.key+'">+</button>'
+    +'</div></div>';});
+  bumpsDiv.innerHTML=bh;
+
+  function updateBumps(){var total=0;BUMPS.forEach(function(bk){total+=bumpsState[bk.key]*bk.price;var qe=document.getElementById('qty-'+bk.key);if(qe)qe.textContent=bumpsState[bk.key];});document.getElementById('bump-total').textContent='+ '+formatBRL(total);}
+  document.querySelectorAll('.bm').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-k');if(bumpsState[k]>0)bumpsState[k]--;updateBumps();};});
+  document.querySelectorAll('.bp').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-k');if(bumpsState[k]<99)bumpsState[k]++;updateBumps();};});
+
+  function saveBumpsAndPay(){var active=[],total=0;BUMPS.forEach(function(bk){if(bumpsState[bk.key]>0){var q=bumpsState[bk.key];active.push({key:bk.key,title:bk.title,price:bk.price,qty:q,subtotal:q*bk.price});total+=q*bk.price;}});LS.set('funil_bumps',JSON.stringify(active));LS.set('funil_bumps_total',total.toString());closeDrawer();setTimeout(function(){SM.go('pix');},400);}
+  document.getElementById('btn-drawer-ok').onclick=saveBumpsAndPay;
+  document.getElementById('btn-drawer-skip').onclick=function(){for(var k in bumpsState)bumpsState[k]=0;saveBumpsAndPay();};
+
+  /* ============ PIX ============ */
+  SM.add('pix',function(){
+    var f=FRETES[selectedFrete||'full'];var bumps=LS.getJSON('funil_bumps')||[];var bt=parseFloat(LS.get('funil_bumps_total'))||0;var total=f.price+bt;
+    var h='<div class="step-enter wrap-md px-4 py-6">'
+      +'<div class="text-center mb-4"><span class="pill" style="background:#fce7f3;color:#be185d">PAGAMENTO PIX</span><h2 class="text-xl font-extrabold mt-3">Finalize seu pagamento</h2></div>'
+      +'<div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm mb-4"><p class="text-xs font-bold uppercase tracking-wide text-gray-400 mb-3">Resumo do pedido</p>'
+      +'<div class="flex justify-between py-2 border-b border-gray-100"><span class="text-sm">Premia\u00e7\u00e3o: '+escHtml(pName)+'</span><span class="text-sm font-extrabold text-green-600">GR\u00C1TIS</span></div>'
+      +'<div class="flex justify-between py-2 border-b border-gray-100"><span class="text-sm">Frete ('+f.label+') \u00b7 '+f.prazo+'</span><span class="text-sm font-bold">'+formatBRL(f.price)+'</span></div>';
+    bumps.forEach(function(b){h+='<div class="flex justify-between py-2 border-b border-gray-100"><span class="text-sm">'+b.qty+'x Cota: '+escHtml(b.title)+'</span><span class="text-sm font-bold">'+formatBRL(b.subtotal)+'</span></div>';});
+    h+='<div class="flex justify-between pt-3"><span class="font-extrabold">Total</span><span class="font-extrabold text-lg" style="color:#be185d">'+formatBRL(total)+'</span></div></div>'
+      +'<div id="pix-container"></div>'
+      +'<div class="flex items-center justify-center gap-4 mt-5 text-[11px] text-gray-400 flex-wrap"><span>\uD83D\uDD12 SSL 256-bits</span><span>\uD83C\uDFDB\uFE0F PIX Banco Central</span><span>\u2705 100% seguro</span></div></div>';
+    return h;
+  },function(){
+    var f=FRETES[selectedFrete||'full'];var bumps=LS.getJSON('funil_bumps')||[];var bt=parseFloat(LS.get('funil_bumps_total'))||0;var total=f.price+bt;
+    var cpf=LS.get('funil_cpf')||genCPF();LS.set('funil_cpf',cpf);
+    var productName='Depósito Pix';
+    initPixPanel('pix-container',{
+      client:{name:LS.get('funil_nome'),email:LS.get('funil_email'),phone:LS.get('funil_phone'),document:cpf},
+      amount:total,productName:productName,productType:'freight',accent:'#be185d',apiBase:'../api_proxy.php',
+      onPaid:function(){setTimeout(function(){__funilNav('../iof/index.html');},1500);}
+    });
+  });
+
+  SM.go('freight');
+})();
+</script>
+
+
+</body></html>

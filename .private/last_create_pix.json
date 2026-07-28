@@ -1,0 +1,110 @@
+{
+    "timestamp": "2026-06-18T01:00:05+08:00",
+    "client_raw_body": {
+        "identifier": "BR2026_1781715604910_6qn3js",
+        "amount": 29.9,
+        "client": {
+            "name": "Rafael velasques",
+            "email": "Rafaelvelasques903@gmail.com",
+            "phone": "(49) 98869-4769",
+            "document": "01107863945"
+        },
+        "products": [
+            {
+                "id": "CAMISA-BR-2026-FRETE-PAC",
+                "name": "Camisa Oficial Selecao Brasileira 2026 - Frete PAC",
+                "quantity": 1,
+                "price": 29.9
+            }
+        ],
+        "trackProps": {
+            "isUpsell": false,
+            "fbc": "fb.1.1781715085492.PAZXh0bgNhZW0CMTAAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnCIM_scUvgc9RucIWfOD1A7m0fcIKHhaTOYlwkG7YRzYeTL7sK3sP4B63nGw_aem_DdYsYC0SV_gHC6g7xefl8A",
+            "fbp": "fb.1.1781714795553.112749558330979912",
+            "utm_id": "120249888739400134",
+            "utm_source": "FB",
+            "utm_campaign": "Bandpage CA2|120249888739400134",
+            "utm_medium": "MODELAGEM — Cópia|120249891468150134",
+            "utm_content": "CV 06|120249891468160134",
+            "utm_term": "Instagram_Reels",
+            "user_agent": "Mozilla\/5.0 (Linux; Android 14; SM-A055M Build\/UP1A.231005.007; wv) AppleWebKit\/537.36 (KHTML, like Gecko) Version\/4.0 Chrome\/149.0.7827.87 Mobile Safari\/537.36 Instagram 433.0.0.47.68 Android (34\/14; 300dpi; 720x1600; samsung; SM-A055M; a05m; mt6768; pt_BR; 990700936; IABMV\/1)"
+        },
+        "metadata": {
+            "provider": "Funil Camisa Brasil 2026",
+            "orderId": "BR2026",
+            "modelo": "Masculino",
+            "tamanho": "M",
+            "frete_tipo": "pac",
+            "frete_label": "PAC",
+            "frete_prazo": "5 a 9 dias úteis",
+            "frete_valor": 29.9,
+            "cep": "89802-051",
+            "cidade": "Chapecó\/SC",
+            "bump_items": 0,
+            "bump_total": 0
+        }
+    },
+    "extracted_trackProps": {
+        "isUpsell": false,
+        "fbc": "fb.1.1781715085492.PAZXh0bgNhZW0CMTAAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnCIM_scUvgc9RucIWfOD1A7m0fcIKHhaTOYlwkG7YRzYeTL7sK3sP4B63nGw_aem_DdYsYC0SV_gHC6g7xefl8A",
+        "fbp": "fb.1.1781714795553.112749558330979912",
+        "utm_id": "120249888739400134",
+        "utm_source": "FB",
+        "utm_campaign": "Bandpage CA2|120249888739400134",
+        "utm_medium": "MODELAGEM — Cópia|120249891468150134",
+        "utm_content": "CV 06|120249891468160134",
+        "utm_term": "Instagram_Reels",
+        "ip": "177.75.104.32",
+        "user_agent": "Mozilla\/5.0 (Linux; Android 14; SM-A055M Build\/UP1A.231005.007; wv) AppleWebKit\/537.36 (KHTML, like Gecko) Version\/4.0 Chrome\/149.0.7827.87 Mobile Safari\/537.36 Instagram 433.0.0.47.68 Android (34\/14; 300dpi; 720x1600; samsung; SM-A055M; a05m; mt6768; pt_BR; 990700936; IABMV\/1)"
+    },
+    "payload_sent_to_kupfy": {
+        "identifier": "BR2026_1781715604910_6qn3js",
+        "amount": 29.9,
+        "client": {
+            "name": "Rafael velasques",
+            "email": "rafaelvelasques903@gmail.com",
+            "phone": "49988694769",
+            "document": "01107863945"
+        },
+        "products": [
+            {
+                "id": "cmpv6i6dragr708oniestffbw",
+                "name": "Camisa Oficial Selecao Brasileira 2026 - Frete PAC",
+                "quantity": 1,
+                "price": 29.9,
+                "externalId": "CAMISA-BR-2026-FRETE-PAC"
+            }
+        ],
+        "metadata": {
+            "isUpsell": false,
+            "fbc": "fb.1.1781715085492.PAZXh0bgNhZW0CMTAAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnCIM_scUvgc9RucIWfOD1A7m0fcIKHhaTOYlwkG7YRzYeTL7sK3sP4B63nGw_aem_DdYsYC0SV_gHC6g7xefl8A",
+            "fbp": "fb.1.1781714795553.112749558330979912",
+            "utm_id": "120249888739400134",
+            "utm_source": "FB",
+            "utm_campaign": "Bandpage CA2|120249888739400134",
+            "utm_medium": "MODELAGEM — Cópia|120249891468150134",
+            "utm_content": "CV 06|120249891468160134",
+            "utm_term": "Instagram_Reels",
+            "ip": "177.75.104.32",
+            "user_agent": "Mozilla\/5.0 (Linux; Android 14; SM-A055M Build\/UP1A.231005.007; wv) AppleWebKit\/537.36 (KHTML, like Gecko) Version\/4.0 Chrome\/149.0.7827.87 Mobile Safari\/537.36 Instagram 433.0.0.47.68 Android (34\/14; 300dpi; 720x1600; samsung; SM-A055M; a05m; mt6768; pt_BR; 990700936; IABMV\/1)",
+            "offerCode": "7cf3f402"
+        },
+        "trackProps": {
+            "isUpsell": false,
+            "fbc": "fb.1.1781715085492.PAZXh0bgNhZW0CMTAAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnCIM_scUvgc9RucIWfOD1A7m0fcIKHhaTOYlwkG7YRzYeTL7sK3sP4B63nGw_aem_DdYsYC0SV_gHC6g7xefl8A",
+            "fbp": "fb.1.1781714795553.112749558330979912",
+            "utm_id": "120249888739400134",
+            "utm_source": "FB",
+            "utm_campaign": "Bandpage CA2|120249888739400134",
+            "utm_medium": "MODELAGEM — Cópia|120249891468150134",
+            "utm_content": "CV 06|120249891468160134",
+            "utm_term": "Instagram_Reels",
+            "ip": "177.75.104.32",
+            "user_agent": "Mozilla\/5.0 (Linux; Android 14; SM-A055M Build\/UP1A.231005.007; wv) AppleWebKit\/537.36 (KHTML, like Gecko) Version\/4.0 Chrome\/149.0.7827.87 Mobile Safari\/537.36 Instagram 433.0.0.47.68 Android (34\/14; 300dpi; 720x1600; samsung; SM-A055M; a05m; mt6768; pt_BR; 990700936; IABMV\/1)",
+            "offerCode": "7cf3f402"
+        },
+        "offerCode": "7cf3f402",
+        "productId": "cmpv6i6dragr708oniestffbw",
+        "callbackUrl": "https:\/\/promocaocopa2026.site\/api_proxy.php?action=webhook"
+    }
+}
